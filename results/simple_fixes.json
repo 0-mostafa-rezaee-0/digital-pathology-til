@@ -1,0 +1,46 @@
+{
+ "test": {
+  "as shipped": {
+   "mae": 5.63,
+   "spearman": 0.946,
+   "icc": 0.83
+  },
+  "bright pixels out": {
+   "mae": 6.2,
+   "spearman": 0.929,
+   "icc": 0.802
+  },
+  "and stroma within 30 um of tumor": {
+   "mae": 5.76,
+   "spearman": 0.694,
+   "icc": 0.709
+  },
+  "and stroma within 100 um of tumor": {
+   "mae": 5.47,
+   "spearman": 0.846,
+   "icc": 0.758
+  }
+ },
+ "tiger": {
+  "as shipped": {
+   "mae": 2.54,
+   "spearman": 0.25,
+   "icc": 0.227
+  },
+  "bright pixels out": {
+   "mae": 3.09,
+   "spearman": 0.159,
+   "icc": 0.092
+  },
+  "and stroma within 30 um of tumor": {
+   "mae": 3.78,
+   "spearman": 0.134,
+   "icc": 0.081
+  },
+  "and stroma within 100 um of tumor": {
+   "mae": 3.55,
+   "spearman": 0.243,
+   "icc": 0.174
+  }
+ }
+}

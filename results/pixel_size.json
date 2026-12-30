@@ -1,0 +1,29 @@
+{
+ "fields_total": 1744,
+ "fields_placed": 699,
+ "patients": 106,
+ "claimed_um_per_px": 0.25,
+ "measured_um_per_px": {
+  "p10": 0.3,
+  "median": 0.3,
+  "p90": 0.3
+ },
+ "slide_um_per_px_implied_median": 0.2475,
+ "density_error_if_ignored": 1.44,
+ "wide_search": {
+  "fields": 40,
+  "searched_um_per_px": [
+   0.214,
+   0.375
+  ],
+  "best_um_per_px_min": 0.3,
+  "best_um_per_px_max": 0.3
+ },
+ "tiger_patches": {
+  "patients_tried": 25,
+  "matched": 24,
+  "best_scale_median": 1.0,
+  "best_scale_min": 0.98,
+  "best_scale_max": 1.02
+ }
+}

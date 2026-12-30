@@ -1,0 +1,46 @@
+{
+ "reads": 6021,
+ "regions": 640,
+ "slides": 64,
+ "readers": 30,
+ "regions_with_two_or_more_readers": 577,
+ "mean_abs_difference_two_readers": 8.6,
+ "by_mean_score": [
+  {
+   "low": 0,
+   "high": 5,
+   "regions": 162,
+   "mean_abs_difference": 4.0,
+   "median_lowest_to_highest": 10.0
+  },
+  {
+   "low": 5,
+   "high": 10,
+   "regions": 239,
+   "mean_abs_difference": 6.7,
+   "median_lowest_to_highest": 20.0
+  },
+  {
+   "low": 10,
+   "high": 20,
+   "regions": 100,
+   "mean_abs_difference": 11.2,
+   "median_lowest_to_highest": 27.0
+  },
+  {
+   "low": 20,
+   "high": 40,
+   "regions": 42,
+   "mean_abs_difference": 20.1,
+   "median_lowest_to_highest": 45.0
+  },
+  {
+   "low": 40,
+   "high": 100,
+   "regions": 34,
+   "mean_abs_difference": 22.7,
+   "median_lowest_to_highest": 55.0
+  }
+ ],
+ "regions_where_readers_disagree_on_whether_it_can_be_scored": 0.23
+}

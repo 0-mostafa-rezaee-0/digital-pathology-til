@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tilscore"
+version = "0.1.0"
+description = "Stromal TIL scoring on H&E images, with honest ranges. Research demo, not a diagnostic device."
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "scikit-image", "pillow", "onnxruntime"]
+
+[project.optional-dependencies]
+train = ["torch", "timm", "polars", "opencv-python-headless", "onnx"]
+test = ["pytest"]
+
+[project.scripts]
+tilscore = "tilscore.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

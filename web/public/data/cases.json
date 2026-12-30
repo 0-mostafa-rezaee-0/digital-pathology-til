@@ -1,0 +1,661 @@
+{
+ "cases": [
+  {
+   "id": "case1",
+   "patient": "TCGA-A2-A0CM",
+   "title": "Few immune cells",
+   "w": 1228,
+   "h": 921
+  },
+  {
+   "id": "case2",
+   "patient": "TCGA-A2-A0T2",
+   "title": "Scattered immune cells",
+   "w": 1228,
+   "h": 921
+  },
+  {
+   "id": "case3",
+   "patient": "TCGA-EW-A1P4",
+   "title": "Moderate, uneven",
+   "w": 1228,
+   "h": 921
+  },
+  {
+   "id": "case4",
+   "patient": "TCGA-EW-A1OW",
+   "title": "Moderate, clustered",
+   "w": 1228,
+   "h": 921
+  },
+  {
+   "id": "case5",
+   "patient": "TCGA-A2-A3XS",
+   "title": "Many immune cells",
+   "w": 1228,
+   "h": 921
+  },
+  {
+   "id": "case6",
+   "patient": "TCGA-C8-A12V",
+   "title": "Very many immune cells",
+   "w": 1228,
+   "h": 921
+  }
+ ],
+ "settings": {
+  "til_threshold": 0.3,
+  "other_threshold": 0.44,
+  "classical": {
+   "max_area": 40.0,
+   "min_solidity": 0.88,
+   "max_eccentricity": 0.85,
+   "dark_q": 0.3,
+   "crowd_sigma": 14.0,
+   "crowd_t": 0.18
+  },
+  "chosen_on": "12 tuning patients",
+  "tune_f1": {
+   "network_til": 0.7923433874709976,
+   "network_other": 0.7278010978366161,
+   "classical_til": 0.5734430082256169,
+   "classical_stroma_dice": 0.7951650551020499
+  }
+ },
+ "conformal": {
+  "half_width": 1.7623094110756723,
+  "level": 0.9,
+  "n": 20
+ },
+ "evaluation": {
+  "test": {
+   "scored": 35,
+   "images": 365,
+   "mm2": 18.4,
+   "score": [
+    {
+     "method": "network",
+     "n": 35,
+     "mae": 5.63,
+     "mae_ci": [
+      4.4267,
+      6.955
+     ],
+     "bias": 5.54,
+     "spearman": 0.946,
+     "spearman_ci": [
+      0.87,
+      0.977
+     ],
+     "icc": 0.83,
+     "icc_ci": [
+      0.7223,
+      0.8984
+     ],
+     "range_level": 0.9,
+     "range_hit": 34,
+     "range_hit_rate": 0.971,
+     "median_range_width": 29.8
+    },
+    {
+     "method": "classical",
+     "n": 35,
+     "mae": 5.47,
+     "mae_ci": [
+      4.1292,
+      6.9251
+     ],
+     "bias": 0.41,
+     "spearman": 0.673,
+     "spearman_ci": [
+      0.3782,
+      0.8635
+     ],
+     "icc": 0.61,
+     "icc_ci": [
+      0.3631,
+      0.7614
+     ],
+     "range_level": 0.9,
+     "range_hit": 35,
+     "range_hit_rate": 1.0,
+     "median_range_width": 43.4
+    },
+    {
+     "method": "human_tissue_network_cells",
+     "n": 35,
+     "mae": 4.86,
+     "mae_ci": [
+      3.819,
+      5.9615
+     ],
+     "bias": 4.76,
+     "spearman": 0.967,
+     "spearman_ci": [
+      0.9149,
+      0.9837
+     ],
+     "icc": 0.873,
+     "icc_ci": [
+      0.7937,
+      0.9189
+     ]
+    },
+    {
+     "method": "network_tissue_reference_cells",
+     "n": 35,
+     "mae": 0.66,
+     "mae_ci": [
+      0.4293,
+      0.9182
+     ],
+     "bias": -0.15,
+     "spearman": 0.989,
+     "spearman_ci": [
+      0.9617,
+      0.9958
+     ],
+     "icc": 0.995,
+     "icc_ci": [
+      0.9876,
+      0.9978
+     ]
+    },
+    {
+     "method": "no_region_step",
+     "n": 35,
+     "mae": 3.08,
+     "mae_ci": [
+      2.097,
+      4.1488
+     ],
+     "bias": -1.69,
+     "spearman": 0.912,
+     "spearman_ci": [
+      0.811,
+      0.9595
+     ],
+     "icc": 0.889,
+     "icc_ci": [
+      0.7762,
+      0.9507
+     ]
+    },
+    {
+     "method": "always_the_calibration_median",
+     "n": 35,
+     "mae": 8.4,
+     "mae_ci": [
+      6.3738,
+      10.9184
+     ],
+     "bias": -4.98
+    },
+    {
+     "method": "always_this_sets_own_median",
+     "n": 35,
+     "mae": 7.84,
+     "mae_ci": [
+      6.0932,
+      9.8728
+     ],
+     "bias": -1.37
+    }
+   ],
+   "tissue": {
+    "network": {
+     "called": {
+      "epithelium": {
+       "epithelium": 0.914,
+       "stroma": 0.067,
+       "other": 0.019
+      },
+      "stroma": {
+       "epithelium": 0.064,
+       "stroma": 0.922,
+       "other": 0.014
+      },
+      "other": {
+       "epithelium": 0.126,
+       "stroma": 0.142,
+       "other": 0.732
+      }
+     },
+     "epithelium": {
+      "dice": 0.903,
+      "ci": [
+       0.8759,
+       0.9251
+      ]
+     },
+     "stroma": {
+      "dice": 0.929,
+      "ci": [
+       0.9062,
+       0.9473
+      ]
+     },
+     "other": {
+      "dice": 0.736,
+      "ci": [
+       0.6221,
+       0.8156
+      ]
+     }
+    },
+    "classical": {
+     "called": {
+      "epithelium": {
+       "epithelium": 0.737,
+       "stroma": 0.261,
+       "other": 0.002
+      },
+      "stroma": {
+       "epithelium": 0.162,
+       "stroma": 0.814,
+       "other": 0.024
+      },
+      "other": {
+       "epithelium": 0.105,
+       "stroma": 0.887,
+       "other": 0.009
+      }
+     },
+     "epithelium": {
+      "dice": 0.744,
+      "ci": [
+       0.6697,
+       0.8093
+      ]
+     },
+     "stroma": {
+      "dice": 0.779,
+      "ci": [
+       0.7282,
+       0.8226
+      ]
+     },
+     "other": {
+      "dice": 0.014,
+      "ci": [
+       0.0056,
+       0.0239
+      ]
+     }
+    }
+   },
+   "til": {
+    "network": {
+     "units": 30,
+     "true": 2415,
+     "found": 2715,
+     "matched": 1814,
+     "f1": 0.707,
+     "f1_ci": [
+      0.6378,
+      0.7632
+     ],
+     "precision": 0.668,
+     "recall": 0.751,
+     "recall_in_stroma": 0.77,
+     "n_in_stroma": 2300,
+     "recall_in_tumor_nests": 0.37,
+     "n_in_tumor_nests": 108
+    },
+    "classical": {
+     "units": 31,
+     "true": 2415,
+     "found": 2764,
+     "matched": 1369,
+     "f1": 0.529,
+     "f1_ci": [
+      0.4488,
+      0.5878
+     ],
+     "precision": 0.495,
+     "recall": 0.567,
+     "recall_in_stroma": 0.565,
+     "n_in_stroma": 2300,
+     "recall_in_tumor_nests": 0.602,
+     "n_in_tumor_nests": 108
+    },
+    "labels_that_came_with_the_data": {
+     "units": 29,
+     "true": 2415,
+     "found": 1954,
+     "matched": 1418,
+     "f1": 0.649,
+     "f1_ci": [
+      0.5478,
+      0.7387
+     ],
+     "precision": 0.726,
+     "recall": 0.587,
+     "recall_in_stroma": 0.617,
+     "n_in_stroma": 2300,
+     "recall_in_tumor_nests": 0.0,
+     "n_in_tumor_nests": 108
+    }
+   }
+  },
+  "tiger": {
+   "scored": 44,
+   "images": 135,
+   "mm2": 13.05,
+   "score": [
+    {
+     "method": "network",
+     "n": 44,
+     "mae": 2.54,
+     "mae_ci": [
+      1.7921,
+      3.4541
+     ],
+     "bias": -1.17,
+     "spearman": 0.25,
+     "spearman_ci": [
+      -0.0769,
+      0.5412
+     ],
+     "icc": 0.227,
+     "icc_ci": [
+      -0.0363,
+      0.5326
+     ],
+     "range_level": 0.9,
+     "range_hit": 42,
+     "range_hit_rate": 0.955,
+     "median_range_width": 9.1
+    },
+    {
+     "method": "classical",
+     "n": 44,
+     "mae": 3.56,
+     "mae_ci": [
+      2.6175,
+      4.6382
+     ],
+     "bias": 2.25,
+     "spearman": 0.088,
+     "spearman_ci": [
+      -0.2211,
+      0.3822
+     ],
+     "icc": 0.025,
+     "icc_ci": [
+      -0.1632,
+      0.2925
+     ],
+     "range_level": 0.9,
+     "range_hit": 43,
+     "range_hit_rate": 0.977,
+     "median_range_width": 27.8
+    },
+    {
+     "method": "human_tissue_network_cells",
+     "n": 44,
+     "mae": 1.61,
+     "mae_ci": [
+      1.013,
+      2.4154
+     ],
+     "bias": -0.31,
+     "spearman": 0.749,
+     "spearman_ci": [
+      0.5675,
+      0.8605
+     ],
+     "icc": 0.663,
+     "icc_ci": [
+      0.4076,
+      0.8702
+     ]
+    },
+    {
+     "method": "network_tissue_reference_cells",
+     "n": 44,
+     "mae": 1.98,
+     "mae_ci": [
+      1.3503,
+      2.7151
+     ],
+     "bias": -1.95,
+     "spearman": 0.845,
+     "spearman_ci": [
+      0.6954,
+      0.9251
+     ],
+     "icc": 0.51,
+     "icc_ci": [
+      0.3427,
+      0.6379
+     ]
+    },
+    {
+     "method": "no_region_step",
+     "n": 44,
+     "mae": 2.75,
+     "mae_ci": [
+      1.9759,
+      3.7483
+     ],
+     "bias": -1.43,
+     "spearman": 0.14,
+     "spearman_ci": [
+      -0.1663,
+      0.4299
+     ],
+     "icc": 0.118,
+     "icc_ci": [
+      -0.1145,
+      0.4245
+     ]
+    },
+    {
+     "method": "always_the_calibration_median",
+     "n": 44,
+     "mae": 5.59,
+     "mae_ci": [
+      4.8426,
+      6.2637
+     ],
+     "bias": 4.96
+    },
+    {
+     "method": "always_this_sets_own_median",
+     "n": 44,
+     "mae": 2.49,
+     "mae_ci": [
+      1.7826,
+      3.4201
+     ],
+     "bias": -1.3
+    }
+   ],
+   "tissue": {
+    "network": {
+     "called": {
+      "epithelium": {
+       "epithelium": 0.634,
+       "stroma": 0.319,
+       "other": 0.047
+      },
+      "stroma": {
+       "epithelium": 0.059,
+       "stroma": 0.934,
+       "other": 0.007
+      },
+      "other": {
+       "epithelium": 0.009,
+       "stroma": 0.924,
+       "other": 0.067
+      }
+     },
+     "epithelium": {
+      "dice": 0.749,
+      "ci": [
+       0.6957,
+       0.793
+      ]
+     },
+     "stroma": {
+      "dice": 0.521,
+      "ci": [
+       0.4663,
+       0.5725
+      ]
+     },
+     "other": {
+      "dice": 0.121,
+      "ci": [
+       0.0618,
+       0.1871
+      ]
+     }
+    },
+    "classical": {
+     "called": {
+      "epithelium": {
+       "epithelium": 0.453,
+       "stroma": 0.499,
+       "other": 0.048
+      },
+      "stroma": {
+       "epithelium": 0.09,
+       "stroma": 0.838,
+       "other": 0.072
+      },
+      "other": {
+       "epithelium": 0.022,
+       "stroma": 0.612,
+       "other": 0.366
+      }
+     },
+     "epithelium": {
+      "dice": 0.583,
+      "ci": [
+       0.5111,
+       0.6485
+      ]
+     },
+     "stroma": {
+      "dice": 0.512,
+      "ci": [
+       0.4551,
+       0.5648
+      ]
+     },
+     "other": {
+      "dice": 0.502,
+      "ci": [
+       0.4201,
+       0.5748
+      ]
+     }
+    }
+   },
+   "til": {
+    "network": {
+     "units": 44,
+     "true": 10236,
+     "found": 16263,
+     "matched": 5615,
+     "f1": 0.424,
+     "f1_ci": [
+      0.3403,
+      0.5044
+     ],
+     "precision": 0.345,
+     "recall": 0.549,
+     "recall_in_stroma": 0.532,
+     "n_in_stroma": 8109,
+     "recall_in_tumor_nests": 0.647,
+     "n_in_tumor_nests": 757
+    },
+    "classical": {
+     "units": 44,
+     "true": 10236,
+     "found": 36642,
+     "matched": 6624,
+     "f1": 0.283,
+     "f1_ci": [
+      0.2295,
+      0.336
+     ],
+     "precision": 0.181,
+     "recall": 0.647,
+     "recall_in_stroma": 0.626,
+     "n_in_stroma": 8109,
+     "recall_in_tumor_nests": 0.716,
+     "n_in_tumor_nests": 757
+    }
+   }
+  },
+  "adapted": {
+   "method": "network",
+   "n": 44,
+   "mae": 2.73,
+   "mae_ci": [
+    1.7029,
+    4.0
+   ],
+   "bias": 0.68,
+   "spearman": 0.533,
+   "spearman_ci": [
+    0.2263,
+    0.7476
+   ],
+   "icc": 0.363,
+   "icc_ci": [
+    0.0644,
+    0.6539
+   ]
+  }
+ },
+ "readers": {
+  "reads": 6021,
+  "regions": 640,
+  "slides": 64,
+  "readers": 30,
+  "regions_with_two_or_more_readers": 577,
+  "mean_abs_difference_two_readers": 8.6,
+  "by_mean_score": [
+   {
+    "low": 0,
+    "high": 5,
+    "regions": 162,
+    "mean_abs_difference": 4.0,
+    "median_lowest_to_highest": 10.0
+   },
+   {
+    "low": 5,
+    "high": 10,
+    "regions": 239,
+    "mean_abs_difference": 6.7,
+    "median_lowest_to_highest": 20.0
+   },
+   {
+    "low": 10,
+    "high": 20,
+    "regions": 100,
+    "mean_abs_difference": 11.2,
+    "median_lowest_to_highest": 27.0
+   },
+   {
+    "low": 20,
+    "high": 40,
+    "regions": 42,
+    "mean_abs_difference": 20.1,
+    "median_lowest_to_highest": 45.0
+   },
+   {
+    "low": 40,
+    "high": 100,
+    "regions": 34,
+    "mean_abs_difference": 22.7,
+    "median_lowest_to_highest": 55.0
+   }
+  ],
+  "regions_where_readers_disagree_on_whether_it_can_be_scored": 0.23
+ }
+}

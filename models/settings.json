@@ -1,0 +1,19 @@
+{
+ "til_threshold": 0.3,
+ "other_threshold": 0.44,
+ "classical": {
+  "max_area": 40.0,
+  "min_solidity": 0.88,
+  "max_eccentricity": 0.85,
+  "dark_q": 0.3,
+  "crowd_sigma": 14.0,
+  "crowd_t": 0.18
+ },
+ "chosen_on": "12 tuning patients",
+ "tune_f1": {
+  "network_til": 0.7923433874709976,
+  "network_other": 0.7278010978366161,
+  "classical_til": 0.5734430082256169,
+  "classical_stroma_dice": 0.7951650551020499
+ }
+}
